@@ -23,4 +23,7 @@ public static class ValidationConstants
     public const int ProblemDescriptionMaxLength = 1000;
     public const double EstimatedPriceMinValue = 0;
     public const double EstimatedPriceMaxValue = 10000;
+
+    public const int UserFullNameMinLength = 3;
+    public const int UserFullNameMaxLength = 100;
 }
