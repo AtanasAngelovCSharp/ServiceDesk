@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using ServiceDesk.Data;
 using ServiceDesk.Data.Models;
+using ServiceDesk.Infrastructure.Extensions;
 using ServiceDesk.Services;
 using ServiceDesk.Services.Interfaces;
 
@@ -65,5 +66,7 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 app.MapRazorPages();
+
+await app.SeedRolesAndAdminAsync();
 
 app.Run();
