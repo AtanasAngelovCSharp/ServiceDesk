@@ -96,4 +96,35 @@ public class DevicesController : Controller
 
         return RedirectToAction(nameof(Details), new { id });
     }
+
+    public async Task<IActionResult> Delete(int id)
+    {
+        var device = await deviceService.GetByIdAsync(id);
+        if (device == null)
+        {
+            return NotFound();
+        }
+
+        return View(device);
+    }
+
+    [HttpPost]
+    [ActionName("Delete")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteConfirmed(int id)
+    {
+        // A device with service requests cannot be deleted, the page explains why
+        if (await deviceService.HasRequestsAsync(id))
+        {
+            return RedirectToAction(nameof(Delete), new { id });
+        }
+
+        bool success = await deviceService.DeleteAsync(id);
+        if (!success)
+        {
+            return NotFound();
+        }
+
+        return RedirectToAction(nameof(Index));
+    }
 }

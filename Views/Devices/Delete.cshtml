@@ -1,0 +1,38 @@
+@model ServiceDesk.ViewModels.Devices.DeviceDetailsViewModel
+@{
+    ViewData["Title"] = "Изтриване на устройство";
+    bool hasRequests = Model.Requests.Any();
+}
+
+<h1>@ViewData["Title"]</h1>
+<h4>@Model.Brand @Model.Model</h4>
+
+@if (hasRequests)
+{
+    <div class="alert alert-warning">
+        Устройството не може да бъде изтрито, защото има @Model.Requests.Count() сервизни заявки.
+        Историята на заявките трябва да се запази.
+    </div>
+}
+else
+{
+    <div class="alert alert-danger">Сигурни ли сте, че искате да изтриете това устройство?</div>
+}
+
+<dl class="row">
+    <dt class="col-sm-3">Тип</dt>
+    <dd class="col-sm-9">@Model.Type.GetDisplayName()</dd>
+    <dt class="col-sm-3">Сериен номер</dt>
+    <dd class="col-sm-9">@(Model.SerialNumber ?? "—")</dd>
+    <dt class="col-sm-3">Клиент</dt>
+    <dd class="col-sm-9">@Model.CustomerName</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    @if (!hasRequests)
+    {
+        <button type="submit" class="btn btn-danger">Изтрий</button>
+    }
+    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">Отказ</a>
+</form>
