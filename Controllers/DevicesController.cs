@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using ServiceDesk.Services.Interfaces;
+using ServiceDesk.ViewModels.Devices;
 
 namespace ServiceDesk.Controllers;
 
@@ -27,5 +28,72 @@ public class DevicesController : Controller
         }
 
         return View(device);
+    }
+
+    public async Task<IActionResult> Create(int? customerId)
+    {
+        var model = new DeviceFormViewModel
+        {
+            CustomerId = customerId ?? 0,
+            Customers = await deviceService.GetCustomersAsync()
+        };
+
+        return View(model);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Create(DeviceFormViewModel formModel)
+    {
+        // Protects against a tampered form that sends an id of a customer that does not exist
+        if (formModel.CustomerId > 0 && !await deviceService.CustomerExistsAsync(formModel.CustomerId))
+        {
+            ModelState.AddModelError(nameof(formModel.CustomerId), "Избраният клиент не съществува.");
+        }
+
+        if (!ModelState.IsValid)
+        {
+            formModel.Customers = await deviceService.GetCustomersAsync();
+            return View(formModel);
+        }
+
+        await deviceService.CreateAsync(formModel);
+        return RedirectToAction(nameof(Index));
+    }
+
+    public async Task<IActionResult> Edit(int id)
+    {
+        var model = await deviceService.GetForEditAsync(id);
+        if (model == null)
+        {
+            return NotFound();
+        }
+
+        model.Customers = await deviceService.GetCustomersAsync();
+        return View(model);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(int id, DeviceFormViewModel formModel)
+    {
+        if (formModel.CustomerId > 0 && !await deviceService.CustomerExistsAsync(formModel.CustomerId))
+        {
+            ModelState.AddModelError(nameof(formModel.CustomerId), "Избраният клиент не съществува.");
+        }
+
+        if (!ModelState.IsValid)
+        {
+            formModel.Customers = await deviceService.GetCustomersAsync();
+            return View(formModel);
+        }
+
+        bool success = await deviceService.EditAsync(id, formModel);
+        if (!success)
+        {
+            return NotFound();
+        }
+
+        return RedirectToAction(nameof(Details), new { id });
     }
 }
