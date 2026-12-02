@@ -1,0 +1,38 @@
+@model ServiceDesk.ViewModels.Customers.CustomerDetailsViewModel
+@{
+    ViewData["Title"] = "Изтриване на клиент";
+    bool hasDevices = Model.Devices.Any();
+}
+
+<h1>@ViewData["Title"]</h1>
+<h4>@Model.FullName</h4>
+
+@if (hasDevices)
+{
+    <div class="alert alert-warning">
+        Клиентът не може да бъде изтрит, защото има @Model.Devices.Count() регистрирани устройства.
+        Първо изтрийте или прехвърлете устройствата му.
+    </div>
+}
+else
+{
+    <div class="alert alert-danger">Сигурни ли сте, че искате да изтриете този клиент?</div>
+}
+
+<dl class="row">
+    <dt class="col-sm-3">Телефон</dt>
+    <dd class="col-sm-9">@Model.PhoneNumber</dd>
+    <dt class="col-sm-3">Имейл</dt>
+    <dd class="col-sm-9">@(Model.Email ?? "—")</dd>
+    <dt class="col-sm-3">Адрес</dt>
+    <dd class="col-sm-9">@(Model.Address ?? "—")</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    @if (!hasDevices)
+    {
+        <button type="submit" class="btn btn-danger">Изтрий</button>
+    }
+    <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">Отказ</a>
+</form>

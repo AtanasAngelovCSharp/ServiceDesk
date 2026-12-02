@@ -76,4 +76,35 @@ public class CustomersController : Controller
 
         return RedirectToAction(nameof(Details), new { id });
     }
+
+    public async Task<IActionResult> Delete(int id)
+    {
+        var customer = await customerService.GetByIdAsync(id);
+        if (customer == null)
+        {
+            return NotFound();
+        }
+
+        return View(customer);
+    }
+
+    [HttpPost]
+    [ActionName("Delete")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteConfirmed(int id)
+    {
+        // A customer with devices cannot be deleted, the page explains why
+        if (await customerService.HasDevicesAsync(id))
+        {
+            return RedirectToAction(nameof(Delete), new { id });
+        }
+
+        bool success = await customerService.DeleteAsync(id);
+        if (!success)
+        {
+            return NotFound();
+        }
+
+        return RedirectToAction(nameof(Index));
+    }
 }
