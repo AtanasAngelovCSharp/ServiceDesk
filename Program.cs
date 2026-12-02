@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using ServiceDesk.Data;
 using ServiceDesk.Data.Models;
 using ServiceDesk.Infrastructure.Extensions;
+using ServiceDesk.Infrastructure.Identity;
 using ServiceDesk.Services;
 using ServiceDesk.Services.Interfaces;
 
@@ -24,7 +25,8 @@ builder.Services
         options.Password.RequiredLength = 6;
     })
     .AddRoles<IdentityRole>()
-    .AddEntityFrameworkStores<ApplicationDbContext>();
+    .AddEntityFrameworkStores<ApplicationDbContext>()
+    .AddErrorDescriber<BulgarianIdentityErrorDescriber>();
 
 builder.Services.AddScoped<IServiceRequestService, ServiceRequestService>();
 builder.Services.AddScoped<ITechnicianService, TechnicianService>();
