@@ -1,0 +1,49 @@
+@model ServiceDesk.ViewModels.Customers.CustomerDetailsViewModel
+@{
+    ViewData["Title"] = "Клиент";
+}
+
+<h1>@Model.FullName</h1>
+
+<dl class="row">
+    <dt class="col-sm-3">Телефон</dt>
+    <dd class="col-sm-9">@Model.PhoneNumber</dd>
+    <dt class="col-sm-3">Имейл</dt>
+    <dd class="col-sm-9">@(Model.Email ?? "—")</dd>
+    <dt class="col-sm-3">Адрес</dt>
+    <dd class="col-sm-9">@(Model.Address ?? "—")</dd>
+</dl>
+
+<h4>Устройства</h4>
+@if (!Model.Devices.Any())
+{
+    <p class="text-muted">Клиентът няма регистрирани устройства.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Тип</th>
+                    <th>Марка</th>
+                    <th>Модел</th>
+                    <th>Сериен номер</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var device in Model.Devices)
+                {
+                    <tr>
+                        <td>@device.Type</td>
+                        <td>@device.Brand</td>
+                        <td>@device.Model</td>
+                        <td>@(device.SerialNumber ?? "—")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<a asp-action="Index" class="btn btn-secondary">Назад</a>

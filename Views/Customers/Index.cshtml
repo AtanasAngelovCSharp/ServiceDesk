@@ -1,0 +1,41 @@
+@model IEnumerable<ServiceDesk.ViewModels.Customers.CustomerIndexViewModel>
+@{
+    ViewData["Title"] = "Клиенти";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">Все още няма клиенти.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Име</th>
+                    <th>Телефон</th>
+                    <th>Имейл</th>
+                    <th>Устройства</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var customer in Model)
+                {
+                    <tr>
+                        <td>@customer.FullName</td>
+                        <td>@customer.PhoneNumber</td>
+                        <td>@(customer.Email ?? "—")</td>
+                        <td>@customer.DevicesCount</td>
+                        <td>
+                            <a asp-action="Details" asp-route-id="@customer.Id" class="btn btn-sm btn-info">Детайли</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
