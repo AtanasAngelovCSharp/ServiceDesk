@@ -1,0 +1,43 @@
+@model IEnumerable<ServiceDesk.ViewModels.Devices.DeviceIndexViewModel>
+@{
+    ViewData["Title"] = "Устройства";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@if (!Model.Any())
+{
+    <p class="text-muted">Все още няма устройства.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Тип</th>
+                    <th>Марка и модел</th>
+                    <th>Сериен номер</th>
+                    <th>Клиент</th>
+                    <th>Заявки</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var device in Model)
+                {
+                    <tr>
+                        <td>@device.Type.GetDisplayName()</td>
+                        <td>@device.Brand @device.Model</td>
+                        <td>@(device.SerialNumber ?? "—")</td>
+                        <td>@device.CustomerName</td>
+                        <td>@device.RequestsCount</td>
+                        <td>
+                            <a asp-action="Details" asp-route-id="@device.Id" class="btn btn-sm btn-info">Детайли</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

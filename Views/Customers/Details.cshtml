@@ -37,7 +37,9 @@ else
                     <tr>
                         <td>@device.Type.GetDisplayName()</td>
                         <td>@device.Brand</td>
-                        <td>@device.Model</td>
+                        <td>
+                            <a asp-controller="Devices" asp-action="Details" asp-route-id="@device.Id">@device.Model</a>
+                        </td>
                         <td>@(device.SerialNumber ?? "—")</td>
                     </tr>
                 }
