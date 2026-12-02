@@ -26,4 +26,6 @@ public static class ValidationConstants
 
     public const int UserFullNameMinLength = 3;
     public const int UserFullNameMaxLength = 100;
+    public const int PasswordMinLength = 6;
+    public const int PasswordMaxLength = 100;
 }
