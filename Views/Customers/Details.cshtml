@@ -35,7 +35,7 @@ else
                 @foreach (var device in Model.Devices)
                 {
                     <tr>
-                        <td>@device.Type</td>
+                        <td>@device.Type.GetDisplayName()</td>
                         <td>@device.Brand</td>
                         <td>@device.Model</td>
                         <td>@(device.SerialNumber ?? "—")</td>

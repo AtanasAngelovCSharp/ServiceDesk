@@ -1,3 +1,5 @@
+using ServiceDesk.Data.Models.Enums;
+
 namespace ServiceDesk.ViewModels.Customers;
 
 public class CustomerDetailsViewModel
@@ -15,7 +17,7 @@ public class CustomerDetailsViewModel
 public class CustomerDeviceViewModel
 {
     public int Id { get; set; }
-    public string Type { get; set; } = null!;
+    public DeviceType Type { get; set; }
     public string Brand { get; set; } = null!;
     public string Model { get; set; } = null!;
     public string? SerialNumber { get; set; }

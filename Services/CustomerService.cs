@@ -49,7 +49,7 @@ public class CustomerService : ICustomerService
                     .Select(d => new CustomerDeviceViewModel
                     {
                         Id = d.Id,
-                        Type = d.Type.ToString(),
+                        Type = d.Type,
                         Brand = d.Brand,
                         Model = d.Model,
                         SerialNumber = d.SerialNumber
