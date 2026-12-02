@@ -31,6 +31,7 @@ builder.Services
 builder.Services.AddScoped<IServiceRequestService, ServiceRequestService>();
 builder.Services.AddScoped<ITechnicianService, TechnicianService>();
 builder.Services.AddScoped<ICustomerService, CustomerService>();
+builder.Services.AddScoped<IDeviceService, DeviceService>();
 
 builder.Services.AddControllersWithViews(options =>
 {
