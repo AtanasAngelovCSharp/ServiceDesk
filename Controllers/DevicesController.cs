@@ -1,9 +1,11 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ServiceDesk.Services.Interfaces;
 using ServiceDesk.ViewModels.Devices;
 
 namespace ServiceDesk.Controllers;
 
+[Authorize]
 public class DevicesController : Controller
 {
     private readonly IDeviceService deviceService;

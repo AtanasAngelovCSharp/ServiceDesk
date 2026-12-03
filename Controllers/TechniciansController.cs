@@ -1,9 +1,12 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using ServiceDesk.Common;
 using ServiceDesk.Services.Interfaces;
 using ServiceDesk.ViewModels.Technicians;
 
 namespace ServiceDesk.Controllers;
 
+[Authorize(Roles = RoleConstants.AdministratorRoleName)]
 public class TechniciansController : Controller
 {
     private readonly ITechnicianService technicianService;
