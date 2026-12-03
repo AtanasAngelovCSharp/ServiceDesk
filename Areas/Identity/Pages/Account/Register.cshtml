@@ -24,6 +24,12 @@
             </div>
 
             <div class="mb-3">
+                <label asp-for="Input.PhoneNumber" class="form-label">Телефон</label>
+                <input asp-for="Input.PhoneNumber" class="form-control" autocomplete="tel" />
+                <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
                 <label asp-for="Input.Password" class="form-label">Парола</label>
                 <input asp-for="Input.Password" class="form-control" autocomplete="new-password" />
                 <span asp-validation-for="Input.Password" class="text-danger"></span>

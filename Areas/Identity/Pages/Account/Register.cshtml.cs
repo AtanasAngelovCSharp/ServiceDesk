@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using ServiceDesk.Data.Models;
+using ServiceDesk.Services.Interfaces;
 using static ServiceDesk.Common.RoleConstants;
 using static ServiceDesk.Common.ValidationConstants;
 
@@ -14,11 +15,16 @@ public class RegisterModel : PageModel
 {
     private readonly UserManager<ApplicationUser> userManager;
     private readonly SignInManager<ApplicationUser> signInManager;
+    private readonly ICustomerService customerService;
 
-    public RegisterModel(UserManager<ApplicationUser> userManager, SignInManager<ApplicationUser> signInManager)
+    public RegisterModel(
+        UserManager<ApplicationUser> userManager,
+        SignInManager<ApplicationUser> signInManager,
+        ICustomerService customerService)
     {
         this.userManager = userManager;
         this.signInManager = signInManager;
+        this.customerService = customerService;
     }
 
     [BindProperty]
@@ -37,6 +43,12 @@ public class RegisterModel : PageModel
         [EmailAddress(ErrorMessage = "Невалиден имейл адрес.")]
         [StringLength(EmailMaxLength, ErrorMessage = "Имейлът не може да е по-дълъг от {1} символа.")]
         public string Email { get; set; } = null!;
+
+        [Required(ErrorMessage = "Телефонът е задължителен.")]
+        [StringLength(PhoneNumberMaxLength, MinimumLength = PhoneNumberMinLength,
+        ErrorMessage = "Телефонът трябва да е между {2} и {1} символа.")]
+        [Phone(ErrorMessage = "Невалиден телефонен номер.")]
+        public string PhoneNumber { get; set; } = null!;
 
         [Required(ErrorMessage = "Паролата е задължителна.")]
         [StringLength(PasswordMaxLength, MinimumLength = PasswordMinLength,
@@ -84,6 +96,10 @@ public class RegisterModel : PageModel
 
         // Every new account is a customer; administrators are created only by the seeder
         await userManager.AddToRoleAsync(user, UserRoleName);
+
+        // The customer profile links the account to its devices and service requests
+        await customerService.CreateForUserAsync(user.Id, user.FullName, Input.PhoneNumber.Trim(), Input.Email);
+
         await signInManager.SignInAsync(user, isPersistent: false);
 
         return LocalRedirect(ReturnUrl);

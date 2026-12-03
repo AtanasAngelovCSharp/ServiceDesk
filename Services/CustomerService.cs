@@ -73,6 +73,20 @@ public class CustomerService : ICustomerService
         await context.SaveChangesAsync();
     }
 
+    public async Task CreateForUserAsync(string userId, string fullName, string phoneNumber, string email)
+    {
+        var customer = new Customer
+        {
+            FullName = fullName,
+            PhoneNumber = phoneNumber,
+            Email = email,
+            UserId = userId
+        };
+
+        await context.Customers.AddAsync(customer);
+        await context.SaveChangesAsync();
+    }
+
     public async Task<CustomerFormViewModel?> GetForEditAsync(int id)
     {
         return await context.Customers
