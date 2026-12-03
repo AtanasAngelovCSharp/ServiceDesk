@@ -23,6 +23,9 @@ builder.Services
         options.Password.RequireNonAlphanumeric = false;
         options.Password.RequireUppercase = false;
         options.Password.RequiredLength = 6;
+
+        // Keep the key column sizes the Identity tables were created with (nvarchar(450))
+        options.Stores.MaxLengthForKeys = 0;
     })
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>()

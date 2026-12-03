@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using static ServiceDesk.Common.ValidationConstants;
 
 namespace ServiceDesk.Data.Models;
@@ -21,6 +22,12 @@ public class Customer
 
     [MaxLength(AddressMaxLength)]
     public string? Address { get; set; }
+
+    // The account of a registered customer; customers added by the staff have no account
+    public string? UserId { get; set; }
+
+    [ForeignKey(nameof(UserId))]
+    public ApplicationUser? User { get; set; }
 
     public ICollection<Device> Devices { get; set; } = new HashSet<Device>();
 }

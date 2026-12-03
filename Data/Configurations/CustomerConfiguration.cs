@@ -8,6 +8,18 @@ public class CustomerConfiguration : IEntityTypeConfiguration<Customer>
 {
     public void Configure(EntityTypeBuilder<Customer> builder)
     {
+        builder
+            .HasOne(c => c.User)
+            .WithMany()
+            .HasForeignKey(c => c.UserId)
+            .OnDelete(DeleteBehavior.SetNull);
+
+        // One account can be linked to at most one customer
+        builder
+            .HasIndex(c => c.UserId)
+            .IsUnique()
+            .HasFilter("[UserId] IS NOT NULL");
+
         builder.HasData(
             new Customer
             {
