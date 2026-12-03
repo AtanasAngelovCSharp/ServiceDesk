@@ -1,0 +1,83 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Админ панел";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Клиенти</h5>
+                <p class="display-6 mb-0">@Model.CustomersCount</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Устройства</h5>
+                <p class="display-6 mb-0">@Model.DevicesCount</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Техници</h5>
+                <p class="display-6 mb-0">@Model.TechniciansCount</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-md">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Отворени заявки</h5>
+                <p class="display-6 mb-0">@Model.OpenRequestsCount</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md">
+        <div class="card @(Model.UnassignedRequestsCount > 0 ? "bg-danger text-white" : "")">
+            <div class="card-body">
+                <h5 class="card-title">Без техник</h5>
+                <p class="display-6 mb-0">@Model.UnassignedRequestsCount</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h4>Регистрирани потребители</h4>
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Име</th>
+                <th>Имейл</th>
+                <th>Роля</th>
+                <th>Клиентски профил</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model.Users)
+            {
+                <tr>
+                    <td>@user.FullName</td>
+                    <td>@user.Email</td>
+                    <td>
+                        @if (user.IsAdministrator)
+                        {
+                            <span class="badge bg-danger">Администратор</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Клиент</span>
+                        }
+                    </td>
+                    <td>@(user.HasCustomerProfile ? "Да" : "Не")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
