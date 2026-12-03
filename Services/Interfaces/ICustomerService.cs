@@ -12,4 +12,5 @@ public interface ICustomerService
     Task<bool> EditAsync(int id, CustomerFormViewModel model);
     Task<bool> HasDevicesAsync(int id);
     Task<bool> DeleteAsync(int id);
+    Task<int?> GetIdByUserIdAsync(string userId);
 }

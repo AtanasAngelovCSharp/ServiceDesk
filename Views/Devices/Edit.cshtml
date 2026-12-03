@@ -6,13 +6,17 @@
 <h1>@ViewData["Title"]</h1>
 
 <form asp-action="Edit" method="post">
-    <div class="mb-3">
-        <label asp-for="CustomerId" class="form-label">Клиент</label>
-        <select asp-for="CustomerId" asp-items="Model.Customers" class="form-select">
-            <option value="">-- Изберете клиент --</option>
-        </select>
-        <span asp-validation-for="CustomerId" class="text-danger"></span>
-    </div>
+    @* A customer always adds devices to their own profile, only the staff chooses a customer *@
+    @if (User.IsInRole(RoleConstants.AdministratorRoleName))
+    {
+        <div class="mb-3">
+            <label asp-for="CustomerId" class="form-label">Клиент</label>
+            <select asp-for="CustomerId" asp-items="Model.Customers" class="form-select">
+                <option value="">-- Изберете клиент --</option>
+            </select>
+            <span asp-validation-for="CustomerId" class="text-danger"></span>
+        </div>
+    }
 
     <div class="mb-3">
         <label asp-for="Type" class="form-label">Тип</label>

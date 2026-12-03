@@ -12,7 +12,14 @@
     <dd class="col-sm-9">@(Model.SerialNumber ?? "—")</dd>
     <dt class="col-sm-3">Клиент</dt>
     <dd class="col-sm-9">
-        <a asp-controller="Customers" asp-action="Details" asp-route-id="@Model.CustomerId">@Model.CustomerName</a>
+        @if (User.IsInRole(RoleConstants.AdministratorRoleName))
+        {
+            <a asp-controller="Customers" asp-action="Details" asp-route-id="@Model.CustomerId">@Model.CustomerName</a>
+        }
+        else
+        {
+            @Model.CustomerName
+        }
     </dd>
 </dl>
 

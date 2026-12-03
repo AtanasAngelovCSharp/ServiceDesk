@@ -1,6 +1,7 @@
 @model IEnumerable<ServiceDesk.ViewModels.Devices.DeviceIndexViewModel>
 @{
-    ViewData["Title"] = "Устройства";
+    bool isAdministrator = User.IsInRole(RoleConstants.AdministratorRoleName);
+    ViewData["Title"] = isAdministrator ? "Устройства" : "Моите устройства";
 }
 
 <h1>@ViewData["Title"]</h1>
@@ -19,7 +20,10 @@ else
                     <th>Тип</th>
                     <th>Марка и модел</th>
                     <th>Сериен номер</th>
-                    <th>Клиент</th>
+                    @if (isAdministrator)
+                    {
+                        <th>Клиент</th>
+                    }
                     <th>Заявки</th>
                     <th></th>
                 </tr>
@@ -31,7 +35,10 @@ else
                         <td>@device.Type.GetDisplayName()</td>
                         <td>@device.Brand @device.Model</td>
                         <td>@(device.SerialNumber ?? "—")</td>
-                        <td>@device.CustomerName</td>
+                        @if (isAdministrator)
+                        {
+                            <td>@device.CustomerName</td>
+                        }
                         <td>@device.RequestsCount</td>
                         <td>
                             <a asp-action="Details" asp-route-id="@device.Id" class="btn btn-sm btn-info">Детайли</a>

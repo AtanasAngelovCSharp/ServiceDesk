@@ -5,7 +5,7 @@ namespace ServiceDesk.Services.Interfaces;
 
 public interface IDeviceService
 {
-    Task<IEnumerable<DeviceIndexViewModel>> GetAllAsync();
+    Task<IEnumerable<DeviceIndexViewModel>> GetAllAsync(int? customerId = null);
     Task<DeviceDetailsViewModel?> GetByIdAsync(int id);
     Task CreateAsync(DeviceFormViewModel model);
     Task<DeviceFormViewModel?> GetForEditAsync(int id);
@@ -14,4 +14,5 @@ public interface IDeviceService
     Task<bool> DeleteAsync(int id);
     Task<IEnumerable<SelectListItem>> GetCustomersAsync();
     Task<bool> CustomerExistsAsync(int id);
+    Task<bool> IsOwnedByAsync(int deviceId, int customerId);
 }

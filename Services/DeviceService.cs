@@ -17,10 +17,17 @@ public class DeviceService : IDeviceService
         this.context = context;
     }
 
-    public async Task<IEnumerable<DeviceIndexViewModel>> GetAllAsync()
+    public async Task<IEnumerable<DeviceIndexViewModel>> GetAllAsync(int? customerId = null)
     {
-        return await context.Devices
-            .AsNoTracking()
+        var devices = context.Devices.AsNoTracking();
+
+        // A customer sees only their own devices, an administrator passes null and sees all
+        if (customerId != null)
+        {
+            devices = devices.Where(d => d.CustomerId == customerId);
+        }
+
+        return await devices
             .OrderBy(d => d.Brand)
             .ThenBy(d => d.Model)
             .Select(d => new DeviceIndexViewModel
@@ -155,5 +162,10 @@ public class DeviceService : IDeviceService
     public async Task<bool> CustomerExistsAsync(int id)
     {
         return await context.Customers.AnyAsync(c => c.Id == id);
+    }
+
+    public async Task<bool> IsOwnedByAsync(int deviceId, int customerId)
+    {
+        return await context.Devices.AnyAsync(d => d.Id == deviceId && d.CustomerId == customerId);
     }
 }

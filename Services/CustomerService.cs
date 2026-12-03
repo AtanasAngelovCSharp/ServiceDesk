@@ -142,4 +142,12 @@ public class CustomerService : ICustomerService
         await context.SaveChangesAsync();
         return true;
     }
+
+    public async Task<int?> GetIdByUserIdAsync(string userId)
+    {
+        return await context.Customers
+            .Where(c => c.UserId == userId)
+            .Select(c => (int?)c.Id)
+            .FirstOrDefaultAsync();
+    }
 }
