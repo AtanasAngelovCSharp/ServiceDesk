@@ -26,27 +26,31 @@
         <span asp-validation-for="ProblemDescription" class="text-danger"></span>
     </div>
 
-    <div class="mb-3">
-        <label asp-for="TechnicianId" class="form-label">Техник</label>
-        <select asp-for="TechnicianId" asp-items="Model.Technicians" class="form-select">
-            <option value="">-- Неразпределена --</option>
-        </select>
-        <span asp-validation-for="TechnicianId" class="text-danger"></span>
-    </div>
+    @* The technician, status and price are decided by the staff, a customer only describes the problem *@
+    @if (User.IsInRole(RoleConstants.AdministratorRoleName))
+    {
+        <div class="mb-3">
+            <label asp-for="TechnicianId" class="form-label">Техник</label>
+            <select asp-for="TechnicianId" asp-items="Model.Technicians" class="form-select">
+                <option value="">-- Неразпределена --</option>
+            </select>
+            <span asp-validation-for="TechnicianId" class="text-danger"></span>
+        </div>
 
-    <div class="mb-3">
-        <label asp-for="Status" class="form-label">Статус</label>
-        <select asp-for="Status" asp-items="Html.GetEnumSelectList<ServiceDesk.Data.Models.Enums.RequestStatus>()"
-                class="form-select">
-        </select>
-        <span asp-validation-for="Status" class="text-danger"></span>
-    </div>
+        <div class="mb-3">
+            <label asp-for="Status" class="form-label">Статус</label>
+            <select asp-for="Status" asp-items="Html.GetEnumSelectList<ServiceDesk.Data.Models.Enums.RequestStatus>()"
+                    class="form-select">
+            </select>
+            <span asp-validation-for="Status" class="text-danger"></span>
+        </div>
 
-    <div class="mb-3">
-        <label asp-for="EstimatedPrice" class="form-label">Цена</label>
-        <input asp-for="EstimatedPrice" class="form-control" />
-        <span asp-validation-for="EstimatedPrice" class="text-danger"></span>
-    </div>
+        <div class="mb-3">
+            <label asp-for="EstimatedPrice" class="form-label">Цена</label>
+            <input asp-for="EstimatedPrice" class="form-control" />
+            <span asp-validation-for="EstimatedPrice" class="text-danger"></span>
+        </div>
+    }
 
     <button type="submit" class="btn btn-primary">Създай</button>
     <a asp-action="Index" class="btn btn-secondary">Отказ</a>

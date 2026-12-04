@@ -1,6 +1,6 @@
 @model IEnumerable<ServiceDesk.ViewModels.ServiceRequests.ServiceRequestIndexViewModel>
 @{
-    ViewData["Title"] = "Сервизни заявки";
+    ViewData["Title"] = User.IsInRole(RoleConstants.AdministratorRoleName) ? "Сервизни заявки" : "Моите заявки";
 }
 
 <h1>@ViewData["Title"]</h1>

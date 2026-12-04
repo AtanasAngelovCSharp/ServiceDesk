@@ -18,10 +18,17 @@ public class ServiceRequestService : IServiceRequestService
         this.context = context;
     }
 
-    public async Task<IEnumerable<ServiceRequestIndexViewModel>> GetAllAsync()
+    public async Task<IEnumerable<ServiceRequestIndexViewModel>> GetAllAsync(int? customerId = null)
     {
-        return await context.ServiceRequests
-            .AsNoTracking()
+        var requests = context.ServiceRequests.AsNoTracking();
+
+        // A customer sees only the requests for their own devices, an administrator passes null and sees all
+        if (customerId != null)
+        {
+            requests = requests.Where(sr => sr.Device.CustomerId == customerId);
+        }
+
+        return await requests
             .OrderByDescending(sr => sr.CreatedOn)
             .Select(sr => new ServiceRequestIndexViewModel
             {
@@ -69,10 +76,16 @@ public class ServiceRequestService : IServiceRequestService
             .ToListAsync();
     }
 
-    public async Task<IEnumerable<SelectListItem>> GetDevicesAsync()
+    public async Task<IEnumerable<SelectListItem>> GetDevicesAsync(int? customerId = null)
     {
-        return await context.Devices
-            .AsNoTracking()
+        var devices = context.Devices.AsNoTracking();
+
+        if (customerId != null)
+        {
+            devices = devices.Where(d => d.CustomerId == customerId);
+        }
+
+        return await devices
             .OrderBy(d => d.Brand)
             .Select(d => new SelectListItem
             {
@@ -169,13 +182,21 @@ public class ServiceRequestService : IServiceRequestService
         };
     }
 
-    public async Task<bool> DeviceExistsAsync(int id)
+    // With a customer id the device must also belong to that customer
+    public async Task<bool> DeviceExistsAsync(int id, int? customerId = null)
     {
-        return await context.Devices.AnyAsync(d => d.Id == id);
+        return await context.Devices
+            .AnyAsync(d => d.Id == id && (customerId == null || d.CustomerId == customerId));
     }
 
     public async Task<bool> TechnicianExistsAsync(int id)
     {
         return await context.Technicians.AnyAsync(t => t.Id == id);
+    }
+
+    public async Task<bool> IsOwnedByAsync(int requestId, int customerId)
+    {
+        return await context.ServiceRequests
+            .AnyAsync(sr => sr.Id == requestId && sr.Device.CustomerId == customerId);
     }
 }
