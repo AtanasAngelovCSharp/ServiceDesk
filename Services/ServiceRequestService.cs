@@ -19,8 +19,7 @@ public class ServiceRequestService : IServiceRequestService
         this.context = context;
     }
 
-    public async Task<IEnumerable<ServiceRequestIndexViewModel>> GetAllAsync(
-        int? customerId = null, string? searchTerm = null, RequestStatus? status = null)
+    public async Task<ServiceRequestQueryViewModel> GetAllAsync(ServiceRequestQueryViewModel query, int? customerId = null)
     {
         var requests = context.ServiceRequests.AsNoTracking();
 
@@ -31,22 +30,30 @@ public class ServiceRequestService : IServiceRequestService
         }
 
         // EF turns Contains into a parameterized LIKE, so the text cannot change the SQL
-        if (!string.IsNullOrWhiteSpace(searchTerm))
+        if (!string.IsNullOrWhiteSpace(query.SearchTerm))
         {
-            string term = searchTerm.Trim();
+            string term = query.SearchTerm.Trim();
             requests = requests.Where(sr => sr.Title.Contains(term)
                 || sr.Device.Brand.Contains(term)
                 || sr.Device.Model.Contains(term)
                 || sr.Device.Customer.FullName.Contains(term));
         }
 
-        if (status != null)
+        if (query.Status != null)
         {
-            requests = requests.Where(sr => sr.Status == status);
+            requests = requests.Where(sr => sr.Status == query.Status);
         }
 
-        return await requests
+        query.TotalCount = await requests.CountAsync();
+
+        // A page number from the address outside the range shows the first or the last page
+        query.CurrentPage = Math.Clamp(query.CurrentPage, 1, Math.Max(query.TotalPages, 1));
+
+        query.Requests = await requests
             .OrderByDescending(sr => sr.CreatedOn)
+            .ThenByDescending(sr => sr.Id)
+            .Skip((query.CurrentPage - 1) * ServiceRequestQueryViewModel.RequestsPerPage)
+            .Take(ServiceRequestQueryViewModel.RequestsPerPage)
             .Select(sr => new ServiceRequestIndexViewModel
             {
                 Id = sr.Id,
@@ -57,6 +64,8 @@ public class ServiceRequestService : IServiceRequestService
                 TechnicianName = sr.Technician == null ? null : sr.Technician.FullName
             })
             .ToListAsync();
+
+        return query;
     }
 
     public async Task<ServiceRequestDetailsViewModel?> GetByIdAsync(int id)

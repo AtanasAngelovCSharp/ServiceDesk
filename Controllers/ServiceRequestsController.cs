@@ -37,8 +37,7 @@ public class ServiceRequestsController : Controller
             }
         }
 
-        query.Requests = await serviceRequestService.GetAllAsync(ownCustomerId, query.SearchTerm, query.Status);
-        return View(query);
+        return View(await serviceRequestService.GetAllAsync(query, ownCustomerId));
     }
 
     public async Task<IActionResult> Details(int id)

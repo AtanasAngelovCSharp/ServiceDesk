@@ -62,3 +62,27 @@ else
         </table>
     </div>
 }
+
+@if (Model.TotalPages > 1)
+{
+    @* Every link keeps the search and the status, so the filter is not lost between pages *@
+    <nav>
+        <ul class="pagination">
+            <li class="page-item @(Model.CurrentPage == 1 ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-CurrentPage="@(Model.CurrentPage - 1)"
+                   asp-route-SearchTerm="@Model.SearchTerm" asp-route-Status="@Model.Status">Предишна</a>
+            </li>
+            @for (int pageNumber = 1; pageNumber <= Model.TotalPages; pageNumber++)
+            {
+                <li class="page-item @(pageNumber == Model.CurrentPage ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-CurrentPage="@pageNumber"
+                       asp-route-SearchTerm="@Model.SearchTerm" asp-route-Status="@Model.Status">@pageNumber</a>
+                </li>
+            }
+            <li class="page-item @(Model.CurrentPage == Model.TotalPages ? "disabled" : "")">
+                <a class="page-link" asp-action="Index" asp-route-CurrentPage="@(Model.CurrentPage + 1)"
+                   asp-route-SearchTerm="@Model.SearchTerm" asp-route-Status="@Model.Status">Следваща</a>
+            </li>
+        </ul>
+    </nav>
+}
