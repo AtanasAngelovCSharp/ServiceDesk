@@ -1,4 +1,4 @@
-@model IEnumerable<ServiceDesk.ViewModels.ServiceRequests.ServiceRequestIndexViewModel>
+@model ServiceDesk.ViewModels.ServiceRequests.ServiceRequestQueryViewModel
 @{
     ViewData["Title"] = User.IsInRole(RoleConstants.AdministratorRoleName) ? "Сервизни заявки" : "Моите заявки";
 }
@@ -7,34 +7,58 @@
 
 <a asp-action="Create" class="btn btn-primary mb-3">Нова заявка</a>
 
-<div class="table-responsive">
-    <table class="table table-striped">
-        <thead>
-            <tr>
-                <th>Заглавие</th>
-                <th>Устройство</th>
-                <th>Статус</th>
-                <th>Техник</th>
-                <th>Създадена на</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var request in Model)
-            {
+@* GET keeps the filter in the address, so the result can be refreshed or shared *@
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-md-6">
+        <input asp-for="SearchTerm" class="form-control" placeholder="Заглавие, устройство или клиент" />
+    </div>
+    <div class="col-md-3">
+        <select asp-for="Status" asp-items="Html.GetEnumSelectList<ServiceDesk.Data.Models.Enums.RequestStatus>()"
+                class="form-select">
+            <option value="">Всички статуси</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-outline-primary">Търси</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Изчисти</a>
+    </div>
+</form>
+
+@if (!Model.Requests.Any())
+{
+    <p class="text-muted">Няма намерени заявки.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped">
+            <thead>
                 <tr>
-                    <td>@request.Title</td>
-                    <td>@request.Device</td>
-                    <td>
-                        <partial name="_StatusBadge" model="request.Status" />
-                    </td>
-                    <td>@(request.TechnicianName ?? "Неразпределена")</td>
-                    <td>@request.CreatedOn</td>
-                    <td>
-                        <a asp-action="Details" asp-route-id="@request.Id" class="btn btn-sm btn-info">Детайли</a>
-                    </td>
+                    <th>Заглавие</th>
+                    <th>Устройство</th>
+                    <th>Статус</th>
+                    <th>Техник</th>
+                    <th>Създадена на</th>
+                    <th></th>
                 </tr>
-            }
-        </tbody>
-    </table>
-</div>
+            </thead>
+            <tbody>
+                @foreach (var request in Model.Requests)
+                {
+                    <tr>
+                        <td>@request.Title</td>
+                        <td>@request.Device</td>
+                        <td>
+                            <partial name="_StatusBadge" model="request.Status" />
+                        </td>
+                        <td>@(request.TechnicianName ?? "Неразпределена")</td>
+                        <td>@request.CreatedOn</td>
+                        <td>
+                            <a asp-action="Details" asp-route-id="@request.Id" class="btn btn-sm btn-info">Детайли</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

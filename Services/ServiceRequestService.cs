@@ -19,7 +19,8 @@ public class ServiceRequestService : IServiceRequestService
         this.context = context;
     }
 
-    public async Task<IEnumerable<ServiceRequestIndexViewModel>> GetAllAsync(int? customerId = null)
+    public async Task<IEnumerable<ServiceRequestIndexViewModel>> GetAllAsync(
+        int? customerId = null, string? searchTerm = null, RequestStatus? status = null)
     {
         var requests = context.ServiceRequests.AsNoTracking();
 
@@ -27,6 +28,21 @@ public class ServiceRequestService : IServiceRequestService
         if (customerId != null)
         {
             requests = requests.Where(sr => sr.Device.CustomerId == customerId);
+        }
+
+        // EF turns Contains into a parameterized LIKE, so the text cannot change the SQL
+        if (!string.IsNullOrWhiteSpace(searchTerm))
+        {
+            string term = searchTerm.Trim();
+            requests = requests.Where(sr => sr.Title.Contains(term)
+                || sr.Device.Brand.Contains(term)
+                || sr.Device.Model.Contains(term)
+                || sr.Device.Customer.FullName.Contains(term));
+        }
+
+        if (status != null)
+        {
+            requests = requests.Where(sr => sr.Status == status);
         }
 
         return await requests

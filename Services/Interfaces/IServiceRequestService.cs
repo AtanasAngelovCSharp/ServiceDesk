@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc.Rendering;
+using ServiceDesk.Data.Models.Enums;
 using ServiceDesk.ViewModels.Home;
 using ServiceDesk.ViewModels.ServiceRequests;
 
@@ -6,7 +7,8 @@ namespace ServiceDesk.Services.Interfaces;
 
 public interface IServiceRequestService
 {
-    Task<IEnumerable<ServiceRequestIndexViewModel>> GetAllAsync(int? customerId = null);
+    Task<IEnumerable<ServiceRequestIndexViewModel>> GetAllAsync(
+        int? customerId = null, string? searchTerm = null, RequestStatus? status = null);
     Task<ServiceRequestDetailsViewModel?> GetByIdAsync(int id);
     Task<IEnumerable<SelectListItem>> GetDevicesAsync(int? customerId = null);
     Task<IEnumerable<SelectListItem>> GetTechniciansAsync();

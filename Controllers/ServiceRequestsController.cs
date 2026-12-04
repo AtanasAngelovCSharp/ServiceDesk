@@ -24,20 +24,21 @@ public class ServiceRequestsController : Controller
 
     private bool IsAdministrator => User.IsInRole(AdministratorRoleName);
 
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index([FromQuery] ServiceRequestQueryViewModel query)
     {
-        if (IsAdministrator)
+        int? ownCustomerId = null;
+
+        if (!IsAdministrator)
         {
-            return View(await serviceRequestService.GetAllAsync());
+            ownCustomerId = await GetCurrentCustomerIdAsync();
+            if (ownCustomerId == null)
+            {
+                return View("NoCustomerProfile");
+            }
         }
 
-        int? ownCustomerId = await GetCurrentCustomerIdAsync();
-        if (ownCustomerId == null)
-        {
-            return View("NoCustomerProfile");
-        }
-
-        return View(await serviceRequestService.GetAllAsync(ownCustomerId));
+        query.Requests = await serviceRequestService.GetAllAsync(ownCustomerId, query.SearchTerm, query.Status);
+        return View(query);
     }
 
     public async Task<IActionResult> Details(int id)
