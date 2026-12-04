@@ -378,6 +378,38 @@ namespace ServiceDesk.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("ServiceDesk.Data.Models.RequestNote", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AuthorId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("ServiceRequestId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AuthorId");
+
+                    b.HasIndex("ServiceRequestId");
+
+                    b.ToTable("RequestNotes");
+                });
+
             modelBuilder.Entity("ServiceDesk.Data.Models.ServiceRequest", b =>
                 {
                     b.Property<int>("Id")
@@ -613,6 +645,25 @@ namespace ServiceDesk.Data.Migrations
                     b.Navigation("Customer");
                 });
 
+            modelBuilder.Entity("ServiceDesk.Data.Models.RequestNote", b =>
+                {
+                    b.HasOne("ServiceDesk.Data.Models.ApplicationUser", "Author")
+                        .WithMany()
+                        .HasForeignKey("AuthorId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ServiceDesk.Data.Models.ServiceRequest", "ServiceRequest")
+                        .WithMany("Notes")
+                        .HasForeignKey("ServiceRequestId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Author");
+
+                    b.Navigation("ServiceRequest");
+                });
+
             modelBuilder.Entity("ServiceDesk.Data.Models.ServiceRequest", b =>
                 {
                     b.HasOne("ServiceDesk.Data.Models.Device", "Device")
@@ -638,6 +689,11 @@ namespace ServiceDesk.Data.Migrations
             modelBuilder.Entity("ServiceDesk.Data.Models.Device", b =>
                 {
                     b.Navigation("ServiceRequests");
+                });
+
+            modelBuilder.Entity("ServiceDesk.Data.Models.ServiceRequest", b =>
+                {
+                    b.Navigation("Notes");
                 });
 
             modelBuilder.Entity("ServiceDesk.Data.Models.Technician", b =>

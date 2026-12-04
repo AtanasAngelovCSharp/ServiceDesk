@@ -24,6 +24,9 @@ public static class ValidationConstants
     public const double EstimatedPriceMinValue = 0;
     public const double EstimatedPriceMaxValue = 10000;
 
+    public const int NoteContentMinLength = 2;
+    public const int NoteContentMaxLength = 500;
+
     public const int UserFullNameMinLength = 3;
     public const int UserFullNameMaxLength = 100;
     public const int PasswordMinLength = 6;

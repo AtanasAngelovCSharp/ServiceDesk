@@ -13,6 +13,7 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<Device> Devices { get; set; } = null!;
     public DbSet<Technician> Technicians { get; set; } = null!;
     public DbSet<ServiceRequest> ServiceRequests { get; set; } = null!;
+    public DbSet<RequestNote> RequestNotes { get; set; } = null!;
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

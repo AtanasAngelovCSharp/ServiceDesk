@@ -39,4 +39,6 @@ public class ServiceRequest
 
     [ForeignKey(nameof(TechnicianId))]
     public Technician? Technician { get; set; }
+
+    public ICollection<RequestNote> Notes { get; set; } = new HashSet<RequestNote>();
 }
