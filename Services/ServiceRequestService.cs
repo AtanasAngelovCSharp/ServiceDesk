@@ -5,6 +5,7 @@ using ServiceDesk.Data.Models;
 using ServiceDesk.Data.Models.Enums;
 using ServiceDesk.Services.Interfaces;
 using ServiceDesk.ViewModels.Home;
+using ServiceDesk.ViewModels.RequestNotes;
 using ServiceDesk.ViewModels.ServiceRequests;
 
 namespace ServiceDesk.Services;
@@ -58,7 +59,16 @@ public class ServiceRequestService : IServiceRequestService
                 EstimatedPrice = sr.EstimatedPrice,
                 Device = sr.Device.Brand + " " + sr.Device.Model,
                 CustomerName = sr.Device.Customer.FullName,
-                TechnicianName = sr.Technician == null ? null : sr.Technician.FullName
+                TechnicianName = sr.Technician == null ? null : sr.Technician.FullName,
+                Notes = sr.Notes
+                    .OrderBy(n => n.CreatedOn)
+                    .Select(n => new RequestNoteViewModel
+                    {
+                        Content = n.Content,
+                        CreatedOn = n.CreatedOn.ToString("dd.MM.yyyy HH:mm"),
+                        AuthorName = n.Author.FullName
+                    })
+                    .ToList()
             })
             .FirstOrDefaultAsync();
     }
@@ -198,5 +208,25 @@ public class ServiceRequestService : IServiceRequestService
     {
         return await context.ServiceRequests
             .AnyAsync(sr => sr.Id == requestId && sr.Device.CustomerId == customerId);
+    }
+
+    public async Task<bool> AddNoteAsync(int requestId, string authorId, string content)
+    {
+        if (!await context.ServiceRequests.AnyAsync(sr => sr.Id == requestId))
+        {
+            return false;
+        }
+
+        var note = new RequestNote
+        {
+            Content = content.Trim(),
+            CreatedOn = DateTime.Now,
+            ServiceRequestId = requestId,
+            AuthorId = authorId
+        };
+
+        await context.RequestNotes.AddAsync(note);
+        await context.SaveChangesAsync();
+        return true;
     }
 }

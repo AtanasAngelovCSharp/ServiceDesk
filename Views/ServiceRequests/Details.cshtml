@@ -34,9 +34,45 @@
     <dd class="col-sm-9">@Model.EstimatedPrice.ToString("F2") €</dd>
 </dl>
 
+<h4>Бележки</h4>
+@if (!Model.Notes.Any())
+{
+    <p class="text-muted">Все още няма бележки.</p>
+}
+else
+{
+    <ul class="list-group mb-3">
+        @foreach (var note in Model.Notes)
+        {
+            <li class="list-group-item">
+                <div class="small text-muted">@note.AuthorName, @note.CreatedOn</div>
+                <div style="white-space: pre-line">@note.Content</div>
+            </li>
+        }
+    </ul>
+}
+
+@if (TempData["NoteError"] != null)
+{
+    <div class="alert alert-danger">@TempData["NoteError"]</div>
+}
+
+<form asp-action="AddNote" asp-route-id="@Model.Id" method="post" class="mb-4">
+    <div class="mb-2">
+        <label asp-for="NewNote.Content" class="form-label">Нова бележка</label>
+        <textarea asp-for="NewNote.Content" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="NewNote.Content" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Добави бележка</button>
+</form>
+
 <a asp-action="Index" class="btn btn-secondary">Назад</a>
 @if (User.IsInRole(RoleConstants.AdministratorRoleName))
 {
     <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Редакция</a>
     <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Изтрий</a>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
 }

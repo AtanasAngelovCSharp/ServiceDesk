@@ -3,8 +3,10 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ServiceDesk.Data.Models.Enums;
 using ServiceDesk.Services.Interfaces;
+using ServiceDesk.ViewModels.RequestNotes;
 using ServiceDesk.ViewModels.ServiceRequests;
 using static ServiceDesk.Common.RoleConstants;
+using static ServiceDesk.Common.ValidationConstants;
 
 namespace ServiceDesk.Controllers;
 
@@ -123,6 +125,32 @@ public class ServiceRequestsController : Controller
 
         await serviceRequestService.CreateAsync(model);
         return RedirectToAction(nameof(Index));
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> AddNote(int id, [Bind(Prefix = nameof(ServiceRequestDetailsViewModel.NewNote))] RequestNoteFormViewModel noteModel)
+    {
+        // The same rule as for Details: customers can write only under their own requests
+        if (!await CanAccessAsync(id))
+        {
+            return NotFound();
+        }
+
+        if (!ModelState.IsValid)
+        {
+            TempData["NoteError"] = $"Бележката трябва да е между {NoteContentMinLength} и {NoteContentMaxLength} символа.";
+            return RedirectToAction(nameof(Details), new { id });
+        }
+
+        string userId = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+        bool success = await serviceRequestService.AddNoteAsync(id, userId, noteModel.Content);
+        if (!success)
+        {
+            return NotFound();
+        }
+
+        return RedirectToAction(nameof(Details), new { id });
     }
 
     [Authorize(Roles = AdministratorRoleName)]

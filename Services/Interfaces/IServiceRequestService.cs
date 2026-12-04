@@ -18,4 +18,5 @@ public interface IServiceRequestService
     Task<bool> DeviceExistsAsync(int id, int? customerId = null);
     Task<bool> TechnicianExistsAsync(int id);
     Task<bool> IsOwnedByAsync(int requestId, int customerId);
+    Task<bool> AddNoteAsync(int requestId, string authorId, string content);
 }
