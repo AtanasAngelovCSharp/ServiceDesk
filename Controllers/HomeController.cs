@@ -25,6 +25,17 @@ public class HomeController : Controller
         return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
 
+    // The status code stays the same, only the page is replaced
+    public IActionResult HttpError(int statusCode)
+    {
+        if (statusCode == StatusCodes.Status404NotFound)
+        {
+            return View("NotFound");
+        }
+
+        return View("Error", new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+    }
+
     public async Task<IActionResult> Index()
     {
         var model = await serviceRequestService.GetDashboardAsync();

@@ -62,6 +62,9 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+// Responses without a body, such as 404 from NotFound(), show a page from HomeController.HttpError
+app.UseStatusCodePagesWithReExecute("/Home/HttpError", "?statusCode={0}");
+
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
