@@ -1,6 +1,7 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using ServiceDesk.Common;
 using ServiceDesk.Services.Interfaces;
 using ServiceDesk.ViewModels.Devices;
 using static ServiceDesk.Common.RoleConstants;
@@ -86,6 +87,7 @@ public class DevicesController : Controller
         }
 
         await deviceService.CreateAsync(formModel);
+        TempData[TempDataKeys.SuccessMessage] = "Устройството е добавено.";
         return RedirectToAction(nameof(Index));
     }
 
@@ -129,6 +131,7 @@ public class DevicesController : Controller
             return NotFound();
         }
 
+        TempData[TempDataKeys.SuccessMessage] = "Промените са запазени.";
         return RedirectToAction(nameof(Details), new { id });
     }
 
@@ -170,6 +173,7 @@ public class DevicesController : Controller
             return NotFound();
         }
 
+        TempData[TempDataKeys.SuccessMessage] = "Устройството е изтрито.";
         return RedirectToAction(nameof(Index));
     }
 

@@ -52,11 +52,6 @@ else
     </ul>
 }
 
-@if (TempData["NoteError"] != null)
-{
-    <div class="alert alert-danger">@TempData["NoteError"]</div>
-}
-
 <form asp-action="AddNote" asp-route-id="@Model.Id" method="post" class="mb-4">
     <div class="mb-2">
         <label asp-for="NewNote.Content" class="form-label">Нова бележка</label>

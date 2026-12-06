@@ -48,6 +48,7 @@ public class CustomersController : Controller
         }
 
         await customerService.CreateAsync(model);
+        TempData[TempDataKeys.SuccessMessage] = "Клиентът е добавен.";
         return RedirectToAction(nameof(Index));
     }
 
@@ -77,6 +78,7 @@ public class CustomersController : Controller
             return NotFound();
         }
 
+        TempData[TempDataKeys.SuccessMessage] = "Промените са запазени.";
         return RedirectToAction(nameof(Details), new { id });
     }
 
@@ -108,6 +110,7 @@ public class CustomersController : Controller
             return NotFound();
         }
 
+        TempData[TempDataKeys.SuccessMessage] = "Клиентът е изтрит.";
         return RedirectToAction(nameof(Index));
     }
 }

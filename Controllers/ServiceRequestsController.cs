@@ -2,6 +2,7 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ServiceDesk.Data.Models.Enums;
+using ServiceDesk.Common;
 using ServiceDesk.Services.Interfaces;
 using ServiceDesk.ViewModels.RequestNotes;
 using ServiceDesk.ViewModels.ServiceRequests;
@@ -124,6 +125,7 @@ public class ServiceRequestsController : Controller
         }
 
         await serviceRequestService.CreateAsync(model);
+        TempData[TempDataKeys.SuccessMessage] = "Заявката е създадена.";
         return RedirectToAction(nameof(Index));
     }
 
@@ -139,7 +141,7 @@ public class ServiceRequestsController : Controller
 
         if (!ModelState.IsValid)
         {
-            TempData["NoteError"] = $"Бележката трябва да е между {NoteContentMinLength} и {NoteContentMaxLength} символа.";
+            TempData[TempDataKeys.ErrorMessage] = $"Бележката трябва да е между {NoteContentMinLength} и {NoteContentMaxLength} символа.";
             return RedirectToAction(nameof(Details), new { id });
         }
 
@@ -150,6 +152,7 @@ public class ServiceRequestsController : Controller
             return NotFound();
         }
 
+        TempData[TempDataKeys.SuccessMessage] = "Бележката е добавена.";
         return RedirectToAction(nameof(Details), new { id });
     }
 
@@ -195,6 +198,7 @@ public class ServiceRequestsController : Controller
             return NotFound();
         }
 
+        TempData[TempDataKeys.SuccessMessage] = "Промените са запазени.";
         return RedirectToAction(nameof(Details), new { id });
     }
 
@@ -222,6 +226,7 @@ public class ServiceRequestsController : Controller
             return NotFound();
         }
 
+        TempData[TempDataKeys.SuccessMessage] = "Заявката е изтрита.";
         return RedirectToAction(nameof(Index));
     }
 

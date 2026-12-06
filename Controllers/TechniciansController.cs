@@ -37,6 +37,7 @@ public class TechniciansController : Controller
         }
 
         await technicianService.CreateAsync(model);
+        TempData[TempDataKeys.SuccessMessage] = "Техникът е добавен.";
         return RedirectToAction(nameof(Index));
     }
 
@@ -77,6 +78,7 @@ public class TechniciansController : Controller
             return NotFound();
         }
 
+        TempData[TempDataKeys.SuccessMessage] = "Промените са запазени.";
         return RedirectToAction(nameof(Details), new { id });
     }
 
@@ -102,6 +104,7 @@ public class TechniciansController : Controller
             return NotFound();
         }
 
+        TempData[TempDataKeys.SuccessMessage] = "Техникът е изтрит.";
         return RedirectToAction(nameof(Index));
     }
 }
