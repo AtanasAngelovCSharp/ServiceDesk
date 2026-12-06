@@ -20,4 +20,12 @@
     </PackageReference>
   </ItemGroup>
 
+  <!-- The test project lives in a subfolder, so its files must not be compiled into the web app -->
+  <ItemGroup>
+    <Compile Remove="ServiceDesk.Tests\**" />
+    <Content Remove="ServiceDesk.Tests\**" />
+    <EmbeddedResource Remove="ServiceDesk.Tests\**" />
+    <None Remove="ServiceDesk.Tests\**" />
+  </ItemGroup>
+
 </Project>
